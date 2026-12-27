@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!-- SOS Button. MIT License. Joins and boosts recordings inside this browser. Nothing is uploaded. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><link rel="icon" href="icon.png"><title>Listen to recordings</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;background:#14181d;color:#f4f1ea;font:18px/1.45 system-ui,sans-serif;padding:24px 20px}
+main{max-width:520px;margin:auto;display:grid;gap:20px}h1{font-size:28px;margin:0}p{margin:0}
+label,button,a.b{display:block;width:100%;font:inherit;font-weight:600;color:inherit;background:#2a313a;border:0;border-radius:14px;padding:18px;text-align:center;text-decoration:none;cursor:pointer}
+label:focus-within,button:focus-visible,a.b:focus-visible{outline:3px solid #f4f1ea}
+label.pick{background:#f4f1ea;color:#14181d}input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+audio{width:100%}.bad{color:#ffa59b}
+</style></head><body><main>
+<h1 data-t="title"></h1><p data-t="how"></p>
+<label class="pick"><span data-t="pick"></span><input type="file" id="files" multiple accept="audio/*,.m4a,.webm,.mp4"></label>
+<p id="msg" role="status"></p>
+<audio id="player" controls hidden></audio>
+<a class="b" id="save" hidden data-t="save"></a>
+<button id="flip" data-t="other"></button>
+</main><script>
+'use strict';
+const TEXT={en:{title:'Listen to recordings',how:'Pick all the audio files from one alert. They become one louder recording, in order. Everything stays on this device.',pick:'Choose audio files',save:'Save as one file',other:'Español',
+work:'Joining the recordings…',done:'{n} recordings joined, {s} seconds in all.',skip:' {n} could not be read and were left out.',none:'None of those files could be read. Choose the numbered audio files from the alert’s folder.'},
+es:{title:'Escuchar grabaciones',how:'Elige todos los archivos de audio de una alerta. Se unen en orden en una sola grabación con más volumen. Todo se queda en este dispositivo.',pick:'Elegir archivos de audio',save:'Guardar como un solo archivo',other:'English',
+work:'Uniendo las grabaciones…',done:'{n} grabaciones unidas, {s} segundos en total.',skip:' {n} no se pudieron leer y quedaron fuera.',none:'No se pudo leer ninguno de esos archivos. Elige los archivos de audio numerados de la carpeta de la alerta.'}};
+const $=i=>document.getElementById(i);let L=(navigator.language||'').startsWith('es')?'es':'en';
+const T=(k,v={})=>TEXT[L][k].replace(/\{(\w)\}/g,(_,x)=>v[x]);
+const paint=()=>{document.documentElement.lang=L;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T(e.dataset.t))};
+$('flip').onclick=()=>{L=L==='es'?'en':'es';paint();$('msg').textContent=''};
+const RATE=24000;
+// Raises quiet audio toward a normal speaking level, one second at a time, without clipping.
+function boost(x){const w=RATE,n=Math.ceil(x.length/w),g=[];
+  for(let i=0;i<n;i++){let p=0;for(let j=i*w,e=Math.min(x.length,j+w);j<e;j++)p=Math.max(p,Math.abs(x[j]));g.push(p<.002?1:Math.min(20,Math.max(1,.8/p)))}
+  const s=g.map((v,i)=>Math.min(v,g[i-1]??v,g[i+1]??v));
+  for(let j=0;j<x.length;j++){const f=j/w-.5,i=Math.floor(f),a=s[Math.max(0,i)],b=s[Math.min(n-1,i+1)];x[j]=Math.max(-1,Math.min(1,x[j]*(a+(b-a)*(f-i))))}
+  return x}
+function wav(x){const b=new DataView(new ArrayBuffer(44+x.length*2)),t=(o,s)=>[...s].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt(0)));
+  t(0,'RIFF');b.setUint32(4,36+x.length*2,true);t(8,'WAVEfmt ');b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);b.setUint32(24,RATE,true);b.setUint32(28,RATE*2,true);b.setUint16(32,2,true);b.setUint16(34,16,true);t(36,'data');b.setUint32(40,x.length*2,true);
+  for(let i=0;i<x.length;i++)b.setInt16(44+i*2,x[i]*32767,true);return new Blob([b],{type:'audio/wav'})}
+$('files').onchange=async e=>{const files=[...e.target.files].sort((a,b)=>a.name.localeCompare(b.name,'en',{numeric:true}));if(!files.length)return;
+  $('msg').className='';$('msg').textContent=T('work');$('player').hidden=$('save').hidden=true;
+  const c=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,RATE),parts=[];
+  for(const f of files)try{parts.push((await c.decodeAudioData(await f.arrayBuffer())).getChannelData(0))}catch(x){}
+  if(!parts.length){$('msg').className='bad';$('msg').textContent=T('none');return}
+  const all=new Float32Array(parts.reduce((n,p)=>n+p.length,0));let o=0;for(const p of parts){all.set(p,o);o+=p.length}
+  const url=URL.createObjectURL(wav(boost(all)));$('player').src=$('save').href=url;$('save').download='SOS recording.wav';$('player').hidden=$('save').hidden=false;
+  $('msg').textContent=T('done',{n:parts.length,s:Math.round(all.length/RATE)})+(parts.length<files.length?T('skip',{n:files.length-parts.length}):'');e.target.value=''};
+paint();
+</script></body></html>

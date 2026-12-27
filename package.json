@@ -1,0 +1,13 @@
+{
+  "name": "sos-button",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A one-button SOS web app that sends family an alert, a location and audio saved as it records.",
+  "license": "MIT",
+  "scripts": {
+    "test": "npm run test:receiver && npm run test:app",
+    "test:receiver": "node --test tests/receiver.test.js",
+    "test:app": "playwright test"
+  },
+  "devDependencies": { "@playwright/test": "^1.50.0" }
+}
