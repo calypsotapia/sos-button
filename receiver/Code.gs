@@ -6,7 +6,7 @@
 
 const TEXT = {
   en: { pressed: 'SOS pressed', stopped: 'Alert stopped on the phone', location: 'Location of ', files: 'Recordings and locations: ', practice: 'PRACTICE' },
-  es: { pressed: 'SOS presionado', stopped: 'Alerta detenida en el teléfono', location: 'Ubicación de ', files: 'Grabaciones y ubicaciones: ', practice: 'PRUEBA' }
+  es: { pressed: 'SOS presionado', stopped: 'Alerta detenida en el celular', location: 'Ubicación de ', files: 'Grabaciones y ubicaciones: ', practice: 'PRUEBA' }
 };
 
 // Run this once, then copy the KEY from the log. It is safe to run again.

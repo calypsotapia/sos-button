@@ -34,7 +34,7 @@ svg{display:block;fill:none;stroke-linecap:round;stroke-linejoin:round}
 <div class="foot" id="f"></div>
 <script>
 const T={en:{a:'Their phone',a2:'One press starts everything',b:'Your private Google script',b2:'Only accepts your family\u2019s key',c:'Alert and a map link, right away',d:'Email',d2:'A second alert, just in case',e:'Audio and locations, saved as they arrive',f:'Every family runs its own copy. There is no shared server.'},
-es:{a:'Su tel\u00e9fono',a2:'Una pulsaci\u00f3n lo inicia todo',b:'Tu programa privado de Google',b2:'Solo acepta la clave de tu familia',c:'Alerta y enlace al mapa, de inmediato',d:'Correo',d2:'Una segunda alerta, por si acaso',e:'Audio y ubicaciones, guardados al llegar',f:'Cada familia usa su propia copia. No hay un servidor compartido.'}};
+es:{a:'Su celular',a2:'Con un bot\u00f3n empieza todo',b:'Tu programa privado de Google',b2:'Solo acepta la clave de tu familia',c:'Alerta y enlace al mapa, de inmediato',d:'Correo',d2:'Una segunda alerta, por si acaso',e:'Audio y ubicaciones, guardados al momento',f:'Cada familia usa su propia copia. No hay un servidor compartido.'}};
 const l=location.hash==='#es'?'es':'en';document.documentElement.lang=l;
 for(const k in T[l])document.getElementById(k).textContent=T[l][k];
 document.getElementById('shot').src='../button-'+l+'.png';

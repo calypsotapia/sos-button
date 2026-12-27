@@ -21,7 +21,7 @@ audio{width:100%}.bad{color:#ffa59b}
 'use strict';
 const TEXT={en:{title:'Listen to recordings',how:'Pick all the audio files from one alert. They become one louder recording, in order. Everything stays on this device.',pick:'Choose audio files',save:'Save as one file',other:'Español',
 work:'Joining the recordings…',done:'{n} recordings joined, {s} seconds in all.',skip:' {n} could not be read and were left out.',none:'None of those files could be read. Choose the numbered audio files from the alert’s folder.'},
-es:{title:'Escuchar grabaciones',how:'Elige todos los archivos de audio de una alerta. Se unen en orden en una sola grabación con más volumen. Todo se queda en este dispositivo.',pick:'Elegir archivos de audio',save:'Guardar como un solo archivo',other:'English',
+es:{title:'Escuchar grabaciones',how:'Elige todos los archivos de audio de una alerta. Se unen en orden en una sola grabación con más volumen. Todo se queda en tu celular o computadora.',pick:'Elegir archivos de audio',save:'Guardar como un solo archivo',other:'English',
 work:'Uniendo las grabaciones…',done:'{n} grabaciones unidas, {s} segundos en total.',skip:' {n} no se pudieron leer y quedaron fuera.',none:'No se pudo leer ninguno de esos archivos. Elige los archivos de audio numerados de la carpeta de la alerta.'}};
 const $=i=>document.getElementById(i);let L=(navigator.language||'').startsWith('es')?'es':'en';
 const T=(k,v={})=>TEXT[L][k].replace(/\{(\w)\}/g,(_,x)=>v[x]);
