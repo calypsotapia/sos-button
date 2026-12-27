@@ -27,14 +27,7 @@ It was made with the eldest daughters of immigrant families in mind, the ones wh
 
 ## How it works
 
-```mermaid
-flowchart LR
-  P["Their phone<br/>SOS page"] -->|"alert, location, audio"| G["Your Google Apps Script"]
-  G -->|"audio and locations"| D["Your Google Drive"]
-  G -->|"alert and map link"| T["Telegram"]
-  T --> Y["Your phone"]
-  G -->|"email"| Y
-```
+![Diagram: one press on their phone goes to your private Google script, which only accepts your family's key. The script sends a Telegram alert with a map link, sends an email as a second alert, and saves audio and locations to your Google Drive.](guides/images/how-it-works-en.png)
 
 Each family runs its own copy. There is no shared server, so no one, including the people who maintain this project, holds anyone else's recordings. Families who prefer [ntfy](https://ntfy.sh) can use it instead of Telegram, or alongside it as a route that does not depend on Google.
 

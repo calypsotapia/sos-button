@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!-- Source for guides/images/how-it-works-en.png and -es.png.
+     Open with #en or #es at 1200 x 860 and screenshot the page at 2x. Set in Figtree, with system fonts as a fallback. -->
+<html><head><meta charset="utf-8"><title>How SOS Button works</title><style>
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:860px;background:#14181d;color:#f4f1ea;font:500 27px/1.3 "Figtree Variable",Figtree,system-ui,sans-serif;position:relative;overflow:hidden}
+.lines{position:absolute;inset:0}
+.phone{position:absolute;left:64px;top:70px;width:290px;height:580px;border-radius:44px;border:9px solid #39424d;overflow:hidden;background:#14181d}
+.phone img{width:100%;display:block}
+.cap{position:absolute;text-align:center}
+h2{font-size:33px;line-height:1.15;font-weight:700}
+p{color:#b9c0c8;margin-top:7px;text-wrap:balance}
+.hub{position:absolute;left:452px;top:246px;width:250px;height:228px;border-radius:32px;background:#f4f1ea;color:#14181d;display:grid;place-content:center;justify-items:center;text-align:center;padding:18px}
+.hub svg{margin-bottom:14px}.hub h2{font-size:31px}
+.out{position:absolute;left:806px;width:350px;display:grid;grid-template-columns:84px 1fr;gap:22px;align-items:center;height:130px}
+.ic{width:84px;height:84px;border-radius:50%;background:#262d36;display:grid;place-items:center}
+.out p{font-size:25px;line-height:1.25;margin-top:4px}
+.foot{position:absolute;left:0;right:0;bottom:0;height:92px;background:#c9281c;color:#fff;display:grid;place-items:center;font-weight:650;font-size:30px}
+svg{display:block;fill:none;stroke-linecap:round;stroke-linejoin:round}
+</style></head><body>
+<svg class="lines" viewBox="0 0 1200 860" stroke="#e5574b" stroke-width="5">
+  <path d="M372 360H434"/><path d="M420 346l14 14-14 14"/>
+  <path d="M702 360H788"/><path d="M774 346l14 14-14 14"/>
+  <path d="M745 360V190a36 36 0 0 1 36-36h7"/><path d="M774 140l14 14-14 14"/>
+  <path d="M745 360V530a36 36 0 0 0 36 36h7"/><path d="M774 552l14 14-14 14"/>
+</svg>
+<div class="phone"><img id="shot" alt=""></div>
+<div class="cap" style="left:24px;width:370px;top:668px"><h2 id="a"></h2><p id="a2"></p></div>
+<div class="hub"><svg width="62" height="62" viewBox="0 0 24 24" stroke="#c9281c" stroke-width="2"><rect x="4" y="10.5" width="16" height="10.5" rx="2.5"/><path d="M7.5 10.5V7.5a4.5 4.5 0 0 1 9 0v3M12 15v2"/></svg><h2 id="b"></h2></div>
+<div class="cap" style="left:424px;width:306px;top:490px"><p id="b2"></p></div>
+<div class="out" style="top:89px"><div class="ic"><svg width="44" height="44" viewBox="0 0 24 24" stroke="#f4f1ea" stroke-width="1.8"><path d="M21 3.5 2.8 10.6l6.4 2.6L21 3.5ZM21 3.5l-3.4 16-8.4-6.3M9.2 13.2v6.3l3.3-3.8"/></svg></div><div><h2>Telegram</h2><p id="c"></p></div></div>
+<div class="out" style="top:295px"><div class="ic"><svg width="44" height="44" viewBox="0 0 24 24" stroke="#f4f1ea" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.8 7 8.2 6 8.2-6"/></svg></div><div><h2 id="d"></h2><p id="d2"></p></div></div>
+<div class="out" style="top:501px"><div class="ic"><svg width="44" height="44" viewBox="0 0 24 24" stroke="#f4f1ea" stroke-width="1.8"><path d="M3 7.5A2.5 2.5 0 0 1 5.500 5h3.600l2.400 2.500h7A2.500 2.500 0 0 1 21 10v6.500A2.500 2.500 0 0 1 18.500 19h-13A2.500 2.500 0 0 1 3 16.500Z"/><path d="M9.500 14.500v-2M12 15.500v-4M14.500 14.500v-2"/></svg></div><div><h2>Google Drive</h2><p id="e"></p></div></div>
+<div class="foot" id="f"></div>
+<script>
+const T={en:{a:'Their phone',a2:'One press starts everything',b:'Your private Google script',b2:'Only accepts your family\u2019s key',c:'Alert and a map link, right away',d:'Email',d2:'A second alert, just in case',e:'Audio and locations, saved as they arrive',f:'Every family runs its own copy. There is no shared server.'},
+es:{a:'Su tel\u00e9fono',a2:'Una pulsaci\u00f3n lo inicia todo',b:'Tu programa privado de Google',b2:'Solo acepta la clave de tu familia',c:'Alerta y enlace al mapa, de inmediato',d:'Correo',d2:'Una segunda alerta, por si acaso',e:'Audio y ubicaciones, guardados al llegar',f:'Cada familia usa su propia copia. No hay un servidor compartido.'}};
+const l=location.hash==='#es'?'es':'en';document.documentElement.lang=l;
+for(const k in T[l])document.getElementById(k).textContent=T[l][k];
+document.getElementById('shot').src='../button-'+l+'.png';
+</script></body></html>

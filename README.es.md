@@ -25,6 +25,10 @@ Se creó pensando en las hijas mayores de familias inmigrantes, las que terminan
 - **Une los archivos para escucharlos.** La página `/listen.html` convierte los archivos de una alerta en una sola grabación con más volumen, sin subir nada.
 - **Tiene un modo de prueba** para practicar sin asustar a nadie.
 
+## Cómo funciona
+
+![Diagrama: una pulsación en su teléfono llega a tu programa privado de Google, que solo acepta la clave de tu familia. El programa envía una alerta de Telegram con un enlace al mapa, envía un correo como segunda alerta y guarda el audio y las ubicaciones en tu Google Drive.](guides/images/how-it-works-es.png)
+
 Cada familia usa su propia copia. No hay un servidor compartido, así que nadie más guarda tus grabaciones.
 
 ## Configuración
